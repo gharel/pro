@@ -64,7 +64,7 @@ const OUTILS_GENERAUX = [
   },
 ];
 
-const OUTILS = [...OUTILS_IA, ...OUTILS_GENERAUX];
+const OUTILS = [...OUTILS_GENERAUX, ...OUTILS_IA];
 
 // Les logiciels à installer, après les outils, en graphite : visibles de tous.
 const LOGICIELS = [

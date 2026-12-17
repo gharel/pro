@@ -2,15 +2,6 @@
 
 La page d’accueil qui présente les outils de Skazy Formation, en deux catégories, avec un accès direct à chacun.
 
-**Outils IA**
-
-| Outil                  | Couleur   | Pour quoi faire                                   | Adresse                                |
-| ---------------------- | --------- | ------------------------------------------------- | -------------------------------------- |
-| Atelier d’exercices IA | vert      | Pratiquer : près de 300 exercices d’IA par métier | https://gharel.github.io/exercices-ia/ |
-| L’IA en schémas        | turquoise | Montrer : 43 planches de schémas à projeter       | https://gharel.github.io/schemas-ia/   |
-| Permis IA              | bleu      | Comprendre : 9 fiches interactives en FALC        | https://gharel.github.io/permis-ia/    |
-| Prompthèque            | indigo    | S’inspirer : techniques de prompt prêtes à copier | https://gharel.github.io/prompts/      |
-
 **Outils généraux**
 
 | Outil     | Couleur | Pour quoi faire                                                    | Adresse                          |
@@ -20,6 +11,15 @@ La page d’accueil qui présente les outils de Skazy Formation, en deux catégo
 | Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance                       | https://gharel.github.io/jeux/   |
 | Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF          | https://gharel.github.io/captif/ |
 | Relais    | rose    | Partager : liens et textes envoyés à la salle (bientôt, sans lien) | https://gharel.github.io/relais/ |
+
+**Outils IA**
+
+| Outil                  | Couleur   | Pour quoi faire                                   | Adresse                                |
+| ---------------------- | --------- | ------------------------------------------------- | -------------------------------------- |
+| Atelier d’exercices IA | vert      | Pratiquer : près de 300 exercices d’IA par métier | https://gharel.github.io/exercices-ia/ |
+| L’IA en schémas        | turquoise | Montrer : 43 planches de schémas à projeter       | https://gharel.github.io/schemas-ia/   |
+| Permis IA              | bleu      | Comprendre : 9 fiches interactives en FALC        | https://gharel.github.io/permis-ia/    |
+| Prompthèque            | indigo    | S’inspirer : techniques de prompt prêtes à copier | https://gharel.github.io/prompts/      |
 
 Une rubrique « Logiciels », après les outils et en gris graphite, présente les applications à installer sur l’ordinateur :
 

@@ -287,7 +287,7 @@ button {
 }
 
 /* Accès direct : les pastilles des outils, comme sur l'écran d'accueil d'un téléphone. Quatre par
-   ligne, sur toutes les largeurs (4 outils IA, puis 4 outils généraux) : huit sur une ligne
+   ligne, sur toutes les largeurs (4 outils généraux, puis 4 outils IA) : huit sur une ligne
    couperait « Prompthèque ». Les tuiles des logiciels et de l'équipe gardent la même taille. */
 .lanceur__titre {
   margin-bottom: var(--e-3);
@@ -302,7 +302,7 @@ button {
   --lanceur-ecart: var(--e-3);
   --lanceur-tuile: calc((100% - 3 * var(--lanceur-ecart)) / 4);
 }
-/* Les groupes qui suivent le premier : outils généraux, logiciels, puis équipe. */
+/* Les groupes qui suivent le premier : outils IA, logiciels, puis équipe. */
 .lanceur__liste + .lanceur__titre {
   margin-top: var(--e-6);
 }
