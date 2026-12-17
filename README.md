@@ -4,13 +4,13 @@ La page d’accueil qui présente les outils de Skazy Formation, en deux catégo
 
 **Outils généraux**
 
-| Outil     | Couleur | Pour quoi faire                                                    | Adresse                          |
-| --------- | ------- | ------------------------------------------------------------------ | -------------------------------- |
-| Vigie     | rouge   | Veiller : appels d’offres de Nouvelle-Calédonie et autour          | https://gharel.github.io/vigie/  |
-| Quiz      | orange  | Évaluer : quiz interactifs à projeter, façon Kahoot                | https://gharel.github.io/quiz/   |
-| Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance                       | https://gharel.github.io/jeux/   |
-| Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF          | https://gharel.github.io/captif/ |
-| Relais    | rose    | Partager : liens et textes envoyés à la salle (bientôt, sans lien) | https://gharel.github.io/relais/ |
+| Outil     | Couleur | Pour quoi faire                                           | Adresse                          |
+| --------- | ------- | --------------------------------------------------------- | -------------------------------- |
+| Vigie     | rouge   | Veiller : appels d’offres de Nouvelle-Calédonie et autour | https://gharel.github.io/vigie/  |
+| Quiz      | orange  | Évaluer : quiz interactifs à projeter, façon Kahoot       | https://gharel.github.io/quiz/   |
+| Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance              | https://gharel.github.io/jeux/   |
+| Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF | https://gharel.github.io/captif/ |
+| Relais    | rose    | Partager : liens et textes envoyés à la salle             | https://gharel.github.io/relais/ |
 
 **Outils IA**
 

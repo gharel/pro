@@ -29,8 +29,8 @@ const OUTILS_IA = [
   },
 ];
 
-// Les outils généraux, dans l'ordre de la page. Relais est annoncé : sa carte n'a pas de lien
-// et il n'est pas dans l'accès direct tant qu'il n'est pas en ligne.
+// Les outils généraux, dans l'ordre de la page. Un outil annoncé aurait `url: null` : carte sans
+// lien, absent de l'accès direct.
 const OUTILS_GENERAUX = [
   {
     nom: 'Vigie',
@@ -59,7 +59,7 @@ const OUTILS_GENERAUX = [
   {
     nom: 'Relais',
     couleur: 'rose',
-    url: null,
+    url: 'https://gharel.github.io/relais/',
     icone: 'relais.svg',
   },
 ];
