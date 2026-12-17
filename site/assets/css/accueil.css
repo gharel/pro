@@ -287,8 +287,8 @@ button {
 }
 
 /* Accès direct : les pastilles des outils, comme sur l'écran d'accueil d'un téléphone. Quatre par
-   ligne, sur toutes les largeurs (4 + 4 pour l'arc-en-ciel) : huit sur une ligne couperait
-   « Prompthèque ». Les tuiles des logiciels et de l'équipe gardent la même taille. */
+   ligne, sur toutes les largeurs (4 outils IA, puis 4 outils généraux) : huit sur une ligne
+   couperait « Prompthèque ». Les tuiles des logiciels et de l'équipe gardent la même taille. */
 .lanceur__titre {
   margin-bottom: var(--e-3);
   font-size: var(--texte-xs);
@@ -302,7 +302,7 @@ button {
   --lanceur-ecart: var(--e-3);
   --lanceur-tuile: calc((100% - 3 * var(--lanceur-ecart)) / 4);
 }
-/* Les groupes qui suivent l'arc-en-ciel : logiciels, puis équipe. */
+/* Les groupes qui suivent le premier : outils généraux, logiciels, puis équipe. */
 .lanceur__liste + .lanceur__titre {
   margin-top: var(--e-6);
 }
@@ -529,6 +529,16 @@ button {
   color: var(--outil-texte);
   font-weight: 700;
   white-space: nowrap;
+}
+.carte__bientot {
+  color: var(--outil-texte);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Un outil annoncé, pas encore en ligne : la carte ne mène nulle part et ne réagit pas au survol. */
+.carte--bientot:hover {
+  transform: none;
+  box-shadow: var(--ombre-md);
 }
 .carte__ouvrir .icone {
   transition: transform var(--transition-rapide);

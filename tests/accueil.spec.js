@@ -1,26 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Les huit outils, dans l'ordre de l'arc-en-ciel Skazy Formation.
-const OUTILS = [
-  {
-    nom: 'Vigie',
-    couleur: 'rouge',
-    url: 'https://gharel.github.io/vigie/',
-    icone: 'vigie.svg',
-  },
-  {
-    nom: 'Quiz',
-    couleur: 'orange',
-    url: 'https://gharel.github.io/quiz/',
-    icone: 'quiz.svg',
-  },
-  {
-    nom: 'Mini-jeux',
-    couleur: 'jaune',
-    url: 'https://gharel.github.io/jeux/',
-    icone: 'mini-jeux.svg',
-  },
+// Les outils IA, dans l'ordre de la page.
+const OUTILS_IA = [
   {
     nom: 'Atelier d’exercices IA',
     couleur: 'vert',
@@ -45,15 +27,46 @@ const OUTILS = [
     url: 'https://gharel.github.io/prompts/',
     icone: 'promptheque.svg',
   },
+];
+
+// Les outils généraux, dans l'ordre de la page. Relais est annoncé : sa carte n'a pas de lien
+// et il n'est pas dans l'accès direct tant qu'il n'est pas en ligne.
+const OUTILS_GENERAUX = [
+  {
+    nom: 'Vigie',
+    couleur: 'rouge',
+    url: 'https://gharel.github.io/vigie/',
+    icone: 'vigie.svg',
+  },
+  {
+    nom: 'Quiz',
+    couleur: 'orange',
+    url: 'https://gharel.github.io/quiz/',
+    icone: 'quiz.svg',
+  },
+  {
+    nom: 'Mini-jeux',
+    couleur: 'jaune',
+    url: 'https://gharel.github.io/jeux/',
+    icone: 'mini-jeux.svg',
+  },
   {
     nom: 'Captif',
     couleur: 'violet',
     url: 'https://gharel.github.io/captif/',
     icone: 'captif.svg',
   },
+  {
+    nom: 'Relais',
+    couleur: 'rose',
+    url: null,
+    icone: 'relais.svg',
+  },
 ];
 
-// Les logiciels à installer, hors de l'arc-en-ciel, en graphite : visibles de tous.
+const OUTILS = [...OUTILS_IA, ...OUTILS_GENERAUX];
+
+// Les logiciels à installer, après les outils, en graphite : visibles de tous.
 const LOGICIELS = [
   {
     nom: 'Anonymiseur',
@@ -163,30 +176,44 @@ test('le bouton « Remonter en haut » apparaît après défilement et ramène e
   await expect(bouton).toBeHidden();
 });
 
-test('les huit outils, dans l’ordre de l’arc-en-ciel, avec leur favicon', async ({ page }) => {
-  await ouvrir(page);
-  const cartes = page.locator('#outils .carte');
-  await expect(cartes).toHaveCount(OUTILS.length);
-  const lanceur = page.locator('#titre-lanceur + .lanceur__liste .lanceur__lien');
-  await expect(lanceur).toHaveCount(OUTILS.length);
-  for (const [i, outil] of OUTILS.entries()) {
-    const carte = cartes.nth(i);
-    await expect(carte).toHaveAttribute('data-couleur', outil.couleur);
-    await expect(carte.locator('.carte__lien')).toHaveText(outil.nom);
-    await expect(carte.locator('.carte__lien')).toHaveAttribute('href', outil.url);
-    await expect(carte.locator('.pastille')).toHaveAttribute(
-      'src',
-      `assets/img/outils/${outil.icone}`,
-    );
-    await expect(lanceur.nth(i)).toHaveAttribute('href', outil.url);
-    await expect(lanceur.nth(i).locator('.pastille')).toHaveAttribute(
-      'src',
-      `assets/img/outils/${outil.icone}`,
-    );
-  }
-});
+for (const [section, titreLanceur, outils] of [
+  ['outils-ia', 'titre-lanceur-ia', OUTILS_IA],
+  ['outils-generaux', 'titre-lanceur-generaux', OUTILS_GENERAUX],
+]) {
+  test(`#${section} : les outils dans l’ordre, avec leur favicon`, async ({ page }) => {
+    await ouvrir(page);
+    const cartes = page.locator(`#${section} .carte`);
+    await expect(cartes).toHaveCount(outils.length);
+    const enLigne = outils.filter((outil) => outil.url);
+    const lanceur = page.locator(`#${titreLanceur} + .lanceur__liste .lanceur__lien`);
+    await expect(lanceur).toHaveCount(enLigne.length);
+    for (const [i, outil] of outils.entries()) {
+      const carte = cartes.nth(i);
+      await expect(carte).toHaveAttribute('data-couleur', outil.couleur);
+      await expect(carte.locator('.pastille')).toHaveAttribute(
+        'src',
+        `assets/img/outils/${outil.icone}`,
+      );
+      if (outil.url) {
+        await expect(carte.locator('.carte__lien')).toHaveText(outil.nom);
+        await expect(carte.locator('.carte__lien')).toHaveAttribute('href', outil.url);
+      } else {
+        await expect(carte.locator('.carte__titre')).toHaveText(outil.nom);
+        await expect(carte.locator('a')).toHaveCount(0);
+        await expect(carte.locator('.carte__bientot')).toHaveText('Bientôt');
+      }
+    }
+    for (const [i, outil] of enLigne.entries()) {
+      await expect(lanceur.nth(i)).toHaveAttribute('href', outil.url);
+      await expect(lanceur.nth(i).locator('.pastille')).toHaveAttribute(
+        'src',
+        `assets/img/outils/${outil.icone}`,
+      );
+    }
+  });
+}
 
-test('les logiciels, en graphite, après l’arc-en-ciel et visibles de tous', async ({ page }) => {
+test('les logiciels, en graphite, après les outils et visibles de tous', async ({ page }) => {
   await ouvrir(page);
   const cartes = page.locator('#logiciels .carte');
   await expect(cartes).toHaveCount(LOGICIELS.length);
@@ -206,7 +233,7 @@ test('les logiciels, en graphite, après l’arc-en-ciel et visibles de tous', a
     await expect(lanceur.nth(i)).toBeVisible();
     await expect(lanceur.nth(i)).toHaveAttribute('href', logiciel.url);
   }
-  // Toutes les cartes visibles : l'arc-en-ciel, puis les logiciels.
+  // Toutes les cartes visibles : outils IA, outils généraux, puis les logiciels.
   await expect(page.locator('.carte:visible')).toHaveCount(OUTILS.length + LOGICIELS.length);
   await expect(page.locator('.carte:visible').last()).toHaveAttribute('data-couleur', 'logiciel');
 });
@@ -233,7 +260,7 @@ test('les outils de l’équipe n’apparaissent que dans l’extension (?equipe
     );
     await expect(lanceur.nth(i)).toHaveAttribute('href', outil.url);
   }
-  // L'arc-en-ciel et les logiciels restent à leur place, avant les outils de l'équipe.
+  // Les outils et les logiciels restent à leur place, avant les outils de l'équipe.
   await expect(page.locator('.outils:not(.equipe) .carte')).toHaveCount(
     OUTILS.length + LOGICIELS.length,
   );
@@ -271,7 +298,8 @@ test('toutes les images se chargent', async ({ page }) => {
 
 test('toute la carte mène à l’outil', async ({ page }) => {
   await ouvrir(page, './?equipe');
-  for (const carte of await page.locator('.carte').all()) {
+  // Un outil annoncé (« Bientôt ») n'a pas encore de lien : son test est plus haut.
+  for (const carte of await page.locator('.carte:not(.carte--bientot)').all()) {
     // elementFromPoint ne voit que l'écran : on amène d'abord la carte en vue.
     await carte.scrollIntoViewIfNeeded();
     const boite = await carte.boundingBox();

@@ -12,6 +12,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}/`,
     ...devices['Desktop Chrome'],
+    // Tests muets : aucun son ne sort des haut-parleurs.
+    launchOptions: { args: ['--mute-audio'] },
   },
   webServer: {
     command: 'node outils/dev.js',

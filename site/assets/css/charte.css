@@ -95,6 +95,11 @@
   --violet-b: #701fe6;
   --violet-texte: #6a1dd9;
   --violet-pale: #f1e9fd;
+  /* Relais (à venir) : rose, hors de l'arc-en-ciel des huit premiers outils */
+  --rose-a: #ff7eb6;
+  --rose-b: #d81b72;
+  --rose-texte: #b3125d;
+  --rose-pale: #fde8f1;
 
   /* Les outils de l'équipe : le vert Skazy de leur favicon */
   --skazy-a: #6db898;
@@ -181,6 +186,8 @@
     --indigo-pale: #26244a;
     --violet-texte: #d991f2;
     --violet-pale: #311f4b;
+    --rose-texte: #ff8fc2;
+    --rose-pale: #4a1d33;
     --logiciel-texte: #ced4da;
     --logiciel-pale: #2f3439;
   }
@@ -221,6 +228,8 @@
   --indigo-pale: #26244a;
   --violet-texte: #d991f2;
   --violet-pale: #311f4b;
+  --rose-texte: #ff8fc2;
+  --rose-pale: #4a1d33;
   --logiciel-texte: #ced4da;
   --logiciel-pale: #2f3439;
 }
@@ -281,6 +290,12 @@
   --outil-b: var(--violet-b);
   --outil-texte: var(--violet-texte);
   --outil-pale: var(--violet-pale);
+}
+[data-couleur='rose'] {
+  --outil-a: var(--rose-a);
+  --outil-b: var(--rose-b);
+  --outil-texte: var(--rose-texte);
+  --outil-pale: var(--rose-pale);
 }
 [data-couleur='skazy'] {
   --outil-a: var(--skazy-a);
