@@ -246,7 +246,7 @@ test('les outils de l’équipe n’apparaissent que dans l’extension (?equipe
   await ouvrir(page, './?equipe');
   const cartes = page.locator('#equipe .carte');
   await expect(cartes).toHaveCount(EQUIPE.length);
-  const lanceur = page.locator('.lanceur__liste.equipe .lanceur__lien');
+  const lanceur = page.locator('.lanceur__groupe.equipe .lanceur__lien');
   await expect(lanceur).toHaveCount(EQUIPE.length);
   for (const [i, outil] of EQUIPE.entries()) {
     const carte = cartes.nth(i);

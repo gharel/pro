@@ -251,17 +251,27 @@ button {
   );
 }
 
+/* Deux étages : le texte (titre à gauche, présentation à droite), puis l'accès direct sur toute
+   la largeur. Les 16 tuiles de l'extension tiennent ainsi dans un écran de 1280 × 720. */
 .heros__interieur {
   max-width: var(--largeur);
   margin: 0 auto;
-  padding: clamp(2.5rem, 6vw, 4.5rem) var(--e-6) calc(clamp(2.5rem, 6vw, 4.5rem) + 6px);
+  padding: clamp(2rem, 4.5vw, 3.5rem) var(--e-6) calc(clamp(2rem, 4.5vw, 3.5rem) + 6px);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: var(--e-12);
+  gap: var(--e-8);
+}
+
+.heros__texte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: var(--e-12);
+  padding-bottom: var(--e-8);
+  border-bottom: 1px solid var(--scene-bord);
 }
 
 .surtitre {
+  grid-column: 1 / -1;
   margin-bottom: var(--e-3);
   font-size: var(--texte-xs);
   font-weight: 700;
@@ -272,23 +282,40 @@ button {
 
 .heros h1 {
   color: var(--scene-texte);
-  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .heros__chapo {
-  margin-top: var(--e-5);
   max-width: 60ch;
   color: var(--scene-doux);
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
   line-height: 1.6;
 }
 
-/* Accès direct : les pastilles des outils, comme sur l'écran d'accueil d'un téléphone. Quatre par
-   ligne, sur toutes les largeurs (4 outils généraux, puis 4 outils IA) : huit sur une ligne
-   couperait « Prompthèque ». Les tuiles des logiciels et de l'équipe gardent la même taille. */
+/* Accès direct : les pastilles des outils, comme sur l'écran d'accueil d'un téléphone. Tuiles de
+   largeur fixe ; les groupes (outils généraux, outils IA, logiciels, équipe) se suivent sur la
+   ligne, séparés par un filet vertical, et passent à la ligne quand la place manque. Le filet
+   d'un groupe en début de ligne est caché : le lanceur déborde à gauche de la largeur du filet
+   et de la marge du groupe, et clip-path rogne ce filet. */
+.lanceur {
+  --lanceur-ecart: var(--e-3);
+  --lanceur-tuile: 108px;
+  --lanceur-marge: var(--e-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-6) var(--lanceur-marge);
+  margin-left: calc(-1 * var(--lanceur-marge) - 1px);
+  clip-path: inset(-12px -12px -12px 1px);
+}
+
+.lanceur__groupe {
+  padding-left: var(--lanceur-marge);
+  border-left: 1px solid var(--scene-bord);
+}
+
 .lanceur__titre {
   margin-bottom: var(--e-3);
   font-size: var(--texte-xs);
@@ -296,15 +323,6 @@ button {
   letter-spacing: var(--interlettre-tres-large);
   text-transform: uppercase;
   color: var(--scene-doux);
-}
-
-.lanceur {
-  --lanceur-ecart: var(--e-3);
-  --lanceur-tuile: calc((100% - 3 * var(--lanceur-ecart)) / 4);
-}
-/* Les groupes qui suivent le premier : outils IA, logiciels, puis équipe. */
-.lanceur__liste + .lanceur__titre {
-  margin-top: var(--e-6);
 }
 
 .lanceur__liste {
@@ -324,14 +342,14 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--e-3);
+  gap: var(--e-2);
   height: 100%;
-  padding: var(--e-5) var(--e-2) var(--e-4);
+  padding: var(--e-4) var(--e-1) var(--e-3);
   border: 1px solid var(--scene-bord);
   border-radius: var(--rayon-xl);
   background: var(--scene-2);
   color: var(--scene-texte);
-  font-size: var(--texte-sm);
+  font-size: var(--texte-xs);
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -351,8 +369,8 @@ button {
   border-radius: 22%;
 }
 .lanceur .pastille {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   box-shadow: 0 6px 16px rgb(0 0 0 / 35%);
 }
 
@@ -643,9 +661,11 @@ button {
 }
 
 @media (max-width: 960px) {
-  .heros__interieur {
+  .heros__texte {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--e-10);
+  }
+  .heros__chapo {
+    margin-top: var(--e-4);
   }
 }
 
@@ -682,17 +702,21 @@ button {
     width: 24px;
     height: 24px;
   }
+  /* Sur téléphone : un groupe sous l'autre, quatre tuiles par ligne. */
   .lanceur {
     --lanceur-ecart: var(--e-2);
+    --lanceur-tuile: calc((100% - 3 * var(--lanceur-ecart)) / 4);
+    display: grid;
+    gap: var(--e-6);
+    margin-left: 0;
+    clip-path: none;
+  }
+  .lanceur__groupe {
+    padding-left: 0;
+    border-left: 0;
   }
   .lanceur__lien {
     padding: var(--e-4) 2px var(--e-3);
-    gap: var(--e-2);
-    font-size: var(--texte-xs);
-  }
-  .lanceur .pastille {
-    width: 48px;
-    height: 48px;
   }
   .outils {
     padding-top: var(--e-10);
