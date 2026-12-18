@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Icebreaker, logo n° 3 : iceberg turquoise (dessin original, 18 décembre 2026). -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c7b8"/>
+      <stop offset="1" stop-color="#008c80"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#fond)"/>
+  <path d="M14 36 26 16l6 8 5-5 13 17z" fill="#fff"/>
+  <path d="M10 40h44" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M18 44 26 54h12l8-10z" fill="#fff" opacity=".45"/>
+</svg>

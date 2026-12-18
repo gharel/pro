@@ -68,6 +68,12 @@ const OUTILS_GENERAUX = [
     url: 'https://gharel.github.io/learn/',
     icone: 'learn.svg',
   },
+  {
+    nom: 'Icebreaker',
+    couleur: 'glace',
+    url: 'https://gharel.github.io/icebreaker/',
+    icone: 'icebreaker.svg',
+  },
 ];
 
 const OUTILS = [...OUTILS_GENERAUX, ...OUTILS_IA];

@@ -105,6 +105,11 @@
   --sauge-b: #3d7a62;
   --sauge-texte: #2f6650;
   --sauge-pale: #e6f3ed;
+  /* Icebreaker : turquoise glace de son favicon, hors de l'arc-en-ciel */
+  --glace-a: #22c7b8;
+  --glace-b: #008c80;
+  --glace-texte: #00796f;
+  --glace-pale: #e0f5f3;
 
   /* Les outils de l'équipe : le vert Skazy de leur favicon */
   --skazy-a: #6db898;
@@ -195,6 +200,8 @@
     --rose-pale: #4a1d33;
     --sauge-texte: #8fd1b5;
     --sauge-pale: #1d3a30;
+    --glace-texte: #5fdccf;
+    --glace-pale: #133a37;
     --logiciel-texte: #ced4da;
     --logiciel-pale: #2f3439;
   }
@@ -239,6 +246,8 @@
   --rose-pale: #4a1d33;
   --sauge-texte: #8fd1b5;
   --sauge-pale: #1d3a30;
+  --glace-texte: #5fdccf;
+  --glace-pale: #133a37;
   --logiciel-texte: #ced4da;
   --logiciel-pale: #2f3439;
 }
@@ -305,6 +314,12 @@
   --outil-b: var(--rose-b);
   --outil-texte: var(--rose-texte);
   --outil-pale: var(--rose-pale);
+}
+[data-couleur='glace'] {
+  --outil-a: var(--glace-a);
+  --outil-b: var(--glace-b);
+  --outil-texte: var(--glace-texte);
+  --outil-pale: var(--glace-pale);
 }
 [data-couleur='sauge'] {
   --outil-a: var(--sauge-a);
