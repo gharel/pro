@@ -10,7 +10,7 @@ La page d’accueil qui présente les outils de Skazy Formation, en deux catégo
 | Quiz      | orange  | Évaluer : quiz interactifs à projeter, façon Kahoot       | https://gharel.github.io/quiz/   |
 | Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance              | https://gharel.github.io/jeux/   |
 | Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF | https://gharel.github.io/captif/ |
-| Relais    | rose    | Partager : liens, textes et documents avec la salle       | https://gharel.github.io/relais/ |
+| Relais    | rose    | Partager : liens, documents et écran avec la salle        | https://gharel.github.io/relais/ |
 
 **Outils IA**
 
