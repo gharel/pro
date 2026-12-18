@@ -110,6 +110,11 @@
   --glace-b: #008c80;
   --glace-texte: #00796f;
   --glace-pale: #e0f5f3;
+  /* Forms : vert anis de son favicon, hors de l'arc-en-ciel */
+  --anis-a: #a8d83a;
+  --anis-b: #4c8f12;
+  --anis-texte: #3a730a;
+  --anis-pale: #eef7dc;
 
   /* Les outils de l'équipe : le vert Skazy de leur favicon */
   --skazy-a: #6db898;
@@ -202,6 +207,8 @@
     --sauge-pale: #1d3a30;
     --glace-texte: #5fdccf;
     --glace-pale: #133a37;
+    --anis-texte: #b5e05a;
+    --anis-pale: #26360f;
     --logiciel-texte: #ced4da;
     --logiciel-pale: #2f3439;
   }
@@ -248,6 +255,8 @@
   --sauge-pale: #1d3a30;
   --glace-texte: #5fdccf;
   --glace-pale: #133a37;
+  --anis-texte: #b5e05a;
+  --anis-pale: #26360f;
   --logiciel-texte: #ced4da;
   --logiciel-pale: #2f3439;
 }
@@ -320,6 +329,12 @@
   --outil-b: var(--glace-b);
   --outil-texte: var(--glace-texte);
   --outil-pale: var(--glace-pale);
+}
+[data-couleur='anis'] {
+  --outil-a: var(--anis-a);
+  --outil-b: var(--anis-b);
+  --outil-texte: var(--anis-texte);
+  --outil-pale: var(--anis-pale);
 }
 [data-couleur='sauge'] {
   --outil-a: var(--sauge-a);
