@@ -4,13 +4,14 @@ La page d’accueil qui présente les outils de Skazy Formation, en deux catégo
 
 **Outils généraux**
 
-| Outil     | Couleur | Pour quoi faire                                           | Adresse                          |
-| --------- | ------- | --------------------------------------------------------- | -------------------------------- |
-| Vigie     | rouge   | Veiller : appels d’offres de Nouvelle-Calédonie et autour | https://gharel.github.io/vigie/  |
-| Quiz      | orange  | Évaluer : quiz interactifs à projeter, façon Kahoot       | https://gharel.github.io/quiz/   |
-| Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance              | https://gharel.github.io/jeux/   |
-| Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF | https://gharel.github.io/captif/ |
-| Relais    | rose    | Partager : liens, documents et écran avec la salle        | https://gharel.github.io/relais/ |
+| Outil     | Couleur | Pour quoi faire                                            | Adresse                          |
+| --------- | ------- | ---------------------------------------------------------- | -------------------------------- |
+| Vigie     | rouge   | Veiller : appels d’offres de Nouvelle-Calédonie et autour  | https://gharel.github.io/vigie/  |
+| Quiz      | orange  | Évaluer : quiz interactifs à projeter, façon Kahoot        | https://gharel.github.io/quiz/   |
+| Mini-jeux | jaune   | Animer : mini-jeux pour réveiller une séance               | https://gharel.github.io/jeux/   |
+| Captif    | violet  | Composer : copie numérique des évaluations, rendue en PDF  | https://gharel.github.io/captif/ |
+| Relais    | rose    | Partager : liens, documents et écran avec la salle         | https://gharel.github.io/relais/ |
+| Learn     | sauge   | Apprendre : formations en ligne, activités ludiques, SCORM | https://gharel.github.io/learn/  |
 
 **Outils IA**
 
@@ -44,7 +45,7 @@ Elle est masquée, pas secrète : ses liens sont dans le code de la page, et ces
 
 - Charte du design system **Skazy Formation** (Claude Design), reprise de l’Atelier d’exercices IA : police Georama, vert `#50967c`, cartes à barre de couleur de 6 px, badges en majuscules, héros sombre.
 - Thème clair et sombre (celui du système, ou choisi avec le bouton du bandeau : système, clair, sombre), pensé pour le téléphone ; le choix est commun à tous les outils (clé `skazy-outils:theme` du `localStorage`), suivi en direct d’un onglet à l’autre et au retour en arrière, et le clair choisi résiste au mode nuit de Brave et à Dark Reader.
-- Chaque outil garde la couleur de son favicon (dégradé de l’arc-en-ciel Skazy Formation ; Relais en rose). Les logiciels ont le gris graphite (dégradé et icône Lucide), les outils de l’équipe le vert Skazy (aplat et icône Lucide, règle de design-skazy). Le favicon de l’accueil est la roue des outils sur fond blanc : un anneau de huit arcs, un par outil dans le dégradé de son favicon, du rouge de la Vigie (en haut) au violet de Captif, dans le sens des aiguilles d’une montre.
+- Chaque outil garde la couleur de son favicon (dégradé de l’arc-en-ciel Skazy Formation ; Relais en rose, Learn en vert sauge). Les logiciels ont le gris graphite (dégradé et icône Lucide), les outils de l’équipe le vert Skazy (aplat et icône Lucide, règle de design-skazy). Le favicon de l’accueil est la roue des outils sur fond blanc : un anneau de huit arcs, un par outil dans le dégradé de son favicon, du rouge de la Vigie (en haut) au violet de Captif, dans le sens des aiguilles d’une montre.
 - Bandeau commun à tous les outils : à gauche la pastille et le nom (lien vers l’accueil), à droite les actions, un filet et le logo Skazy Formation (lien vers formation.skazy.nc). Les six premiers outils y ajoutent le lien « Les outils » vers cette page.
 - Bouton « Remonter en haut » sur les pages longues.
 - Titre d’onglet selon la règle commune des outils : « Les outils · Skazy Formation ».

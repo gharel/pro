@@ -62,6 +62,12 @@ const OUTILS_GENERAUX = [
     url: 'https://gharel.github.io/relais/',
     icone: 'relais.svg',
   },
+  {
+    nom: 'Learn',
+    couleur: 'sauge',
+    url: 'https://gharel.github.io/learn/',
+    icone: 'learn.svg',
+  },
 ];
 
 const OUTILS = [...OUTILS_GENERAUX, ...OUTILS_IA];
